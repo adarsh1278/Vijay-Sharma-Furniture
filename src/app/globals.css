@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-sand text-ink font-body antialiased;
+  }
+
+  ::selection {
+    @apply bg-brass text-paper;
+  }
+}
+
+@layer utilities {
+  .eyebrow {
+    @apply text-xs uppercase tracking-widest text-clay font-medium;
+  }
+
+  .shell {
+    @apply mx-auto max-w-shell px-6 md:px-10;
+  }
+
+  .admin-shell {
+    @apply mx-auto max-w-admin px-6;
+  }
+
+  .field-label {
+    @apply block text-sm font-medium text-bark mb-1.5;
+  }
+
+  .field-input {
+    @apply w-full rounded-lg border border-line bg-paper px-3.5 py-2.5 text-sm text-ink outline-none transition-colors focus:border-brass;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
