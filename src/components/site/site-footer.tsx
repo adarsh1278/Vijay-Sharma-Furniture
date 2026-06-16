@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Instagram, Facebook, Youtube, MapPin, Phone, Mail } from "lucide-react";
 import { publicConfig } from "@/lib/config";
+import { InstallAppButton } from "@/components/site/install-button";
 
 export function SiteFooter() {
   return (
@@ -125,8 +126,10 @@ export function SiteFooter() {
       {/* Copyright */}
       <div className="border-t border-bark">
         <div className="shell py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-line/50">
-          <div>
-            &copy; {new Date().getFullYear()} {publicConfig.shopName}. All rights reserved.
+          <div className="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+            <span>&copy; {new Date().getFullYear()} {publicConfig.shopName}. All rights reserved.</span>
+            <span className="hidden sm:inline text-bark">|</span>
+            <InstallAppButton className="inline-flex items-center gap-1.5 text-brass hover:text-paper transition-colors duration-300 font-medium cursor-pointer" />
           </div>
           <div className="flex items-center gap-1.5 flex-wrap">
             <span>Made with</span>

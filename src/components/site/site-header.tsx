@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Menu, X, Instagram, Facebook, Youtube, Phone } from "lucide-react";
 import { publicConfig } from "@/lib/config";
+import { InstallAppButton } from "@/components/site/install-button";
 
 const navItems = [
   { href: "/", label: "Home" },
@@ -108,6 +109,8 @@ export function SiteHeader({
             </a>
           </div>
 
+          <InstallAppButton className="hidden lg:inline-flex items-center gap-2 text-xs font-semibold text-brass border border-brass/40 rounded-full px-4 py-2 hover:bg-brass hover:text-paper transition-all duration-300 shadow-sm cursor-pointer" />
+
           <a
             href={`tel:${publicConfig.whatsappNumber}`}
             className="inline-flex items-center gap-2 text-sm font-medium text-ink border border-ink rounded-full px-5 py-2 hover:bg-ink hover:text-paper transition-all duration-300 shadow-sm hover:shadow"
@@ -145,6 +148,8 @@ export function SiteHeader({
             </nav>
 
             <div className="flex flex-col gap-5 pt-2">
+              <InstallAppButton className="flex items-center justify-center gap-2 rounded-full border border-brass/40 text-brass py-3 text-sm font-medium hover:bg-brass hover:text-paper transition-colors shadow-sm cursor-pointer" />
+
               <a
                 href={`tel:${publicConfig.whatsappNumber}`}
                 className="flex items-center justify-center gap-2 rounded-full bg-ink text-paper py-3 text-sm font-medium hover:bg-bark transition-colors shadow-sm"
