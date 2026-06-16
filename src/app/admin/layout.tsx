@@ -1,5 +1,10 @@
+import type { Metadata } from "next";
 import { AdminSidebar } from "@/components/admin/admin-sidebar";
 import { getSession } from "@/lib/auth/session";
+
+export const metadata: Metadata = {
+  manifest: "/admin-manifest.json"
+};
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const session = await getSession();

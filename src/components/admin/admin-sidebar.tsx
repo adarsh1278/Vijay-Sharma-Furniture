@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { LayoutDashboard, Package, Tags, Inbox, Settings, LogOut, Store, Menu, X, MessageSquare } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { logoutAction } from "@/lib/actions/auth";
+import { InstallAppButton } from "@/components/site/install-button";
 
 const navItems = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
@@ -63,6 +64,7 @@ export function AdminSidebar() {
             </nav>
 
             <div className="border-t border-line pt-4 space-y-1">
+              <InstallAppButton className="w-full flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-brass hover:bg-mist transition-colors cursor-pointer" />
               <Link
                 href="/"
                 target="_blank"
@@ -114,6 +116,7 @@ export function AdminSidebar() {
         </nav>
 
         <div className="px-3 py-4 border-t border-line space-y-1">
+          <InstallAppButton className="w-full flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-brass hover:bg-mist transition-colors cursor-pointer" />
           <Link
             href="/"
             target="_blank"
