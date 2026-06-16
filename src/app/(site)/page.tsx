@@ -1,9 +1,13 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Star, Award, Heart, CheckCircle } from "lucide-react";
+import { ArrowRight, Award, Heart, CheckCircle } from "lucide-react";
 import { productRepository } from "@/lib/products/repository";
 import { publicConfig } from "@/lib/config";
 import { ProductCard } from "@/components/site/product-card";
+import { ReviewsSection } from "@/components/site/reviews-section";
+import { ReviewModel } from "@/lib/db/models/review";
+import { getSettings } from "@/lib/actions/settings";
+import { connectToDatabase } from "@/lib/db/connect";
 
 export const dynamic = "force-dynamic";
 
@@ -11,28 +15,25 @@ const heroImage =
   "https://images.unsplash.com/photo-1540518614846-7eded433c457?q=80&w=1000&auto=format&fit=crop";
 
 export default async function HomePage() {
-  const featured = await productRepository.listFeatured();
+  const [featured, settings] = await Promise.all([
+    productRepository.listFeatured(),
+    getSettings()
+  ]);
 
-  const reviews = [
-    {
-      name: "Rakesh Sharma",
-      location: "Kanpur",
-      rating: 5,
-      comment: "I bought a custom teak double bed last month. The wood quality is top notch and the work is very clean. Highly recommend!"
-    },
-    {
-      name: "Anjali Gupta",
-      location: "Unnao",
-      rating: 5,
-      comment: "Their Sal wood dining table is beautiful and very heavy. Excellent finish. Worth every rupee."
-    },
-    {
-      name: "Vikram Singh",
-      location: "Lucknow",
-      rating: 5,
-      comment: "Very honest shop owners. They explained the difference between local wood and teak clearly. Delivery was on time."
-    }
-  ];
+  // Load reviews from DB
+  await connectToDatabase();
+  const rawReviews = await ReviewModel.find({ published: true }).sort({ createdAt: -1 }).lean();
+  
+  const reviews = rawReviews.map((r) => ({
+    id: String(r._id),
+    name: String(r.name),
+    location: String(r.location),
+    rating: Number(r.rating),
+    comment: String(r.comment),
+    createdAt: r.createdAt ? new Date(r.createdAt).toLocaleDateString("en-IN") : ""
+  }));
+
+  const showSalePoster = settings.sale_poster_active === "true" && settings.sale_poster_url;
 
   return (
     <div className="space-y-20 pb-20">
@@ -88,34 +89,50 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* Sale Poster Banner (Dynamic settings) */}
+      {showSalePoster && (
+        <section className="shell">
+          <div className="relative aspect-[21/9] w-full overflow-hidden rounded-2xl border-2 border-line bg-mist shadow-lg group">
+            <Image
+              src={settings.sale_poster_url}
+              alt="Special Sale Advertisement"
+              fill
+              sizes="100vw"
+              className="object-cover transition-transform duration-700 group-hover:scale-101"
+              priority
+            />
+          </div>
+        </section>
+      )}
+
       {/* Trust Badges / Features */}
-      <section className="bg-paper border-y border-line py-16">
-        <div className="shell grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          <div className="space-y-3 p-4 rounded-xl hover:bg-sand/30 transition-colors duration-350">
-            <div className="h-10 w-10 flex items-center justify-center rounded-full bg-sand text-brass">
-              <Heart size={20} />
+      <section className="shell py-16 md:py-20">
+        <div className="grid md:grid-cols-3 gap-8">
+          <div className="rounded-2xl border border-line bg-paper p-8 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 space-y-4">
+            <div className="h-11 w-11 flex items-center justify-center rounded-xl bg-sand text-brass shadow-inner">
+              <Heart size={22} />
             </div>
-            <p className="font-display text-2xl text-ink">Genuine Teak & Sal</p>
+            <h3 className="font-display text-xl sm:text-2xl text-ink font-semibold">Genuine Teak & Sal</h3>
             <p className="text-sm text-bark leading-relaxed">
               We only use real, seasoned hardwood. No cheap plywood or particle boards. It is built to age beautifully and stay strong.
             </p>
           </div>
           
-          <div className="space-y-3 p-4 rounded-xl hover:bg-sand/30 transition-colors duration-350">
-            <div className="h-10 w-10 flex items-center justify-center rounded-full bg-sand text-brass">
-              <CheckCircle size={20} />
+          <div className="rounded-2xl border border-line bg-paper p-8 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 space-y-4">
+            <div className="h-11 w-11 flex items-center justify-center rounded-xl bg-sand text-brass shadow-inner">
+              <CheckCircle size={22} />
             </div>
-            <p className="font-display text-2xl text-ink">Traditional Joinery</p>
+            <h3 className="font-display text-xl sm:text-2xl text-ink font-semibold">Traditional Joinery</h3>
             <p className="text-sm text-bark leading-relaxed">
               Every joint is crafted by master carpenters using time-tested methods. This ensures your furniture won't wobble or creak.
             </p>
           </div>
           
-          <div className="space-y-3 p-4 rounded-xl hover:bg-sand/30 transition-colors duration-350 sm:col-span-2 lg:col-span-1">
-            <div className="h-10 w-10 flex items-center justify-center rounded-full bg-sand text-brass">
-              <Star size={20} />
+          <div className="rounded-2xl border border-line bg-paper p-8 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 space-y-4">
+            <div className="h-11 w-11 flex items-center justify-center rounded-xl bg-sand text-brass shadow-inner">
+              <Award size={22} />
             </div>
-            <p className="font-display text-2xl text-ink">Direct Workshop Price</p>
+            <h3 className="font-display text-xl sm:text-2xl text-ink font-semibold">Direct Workshop Price</h3>
             <p className="text-sm text-bark leading-relaxed">
               By selling directly from our workbench, we eliminate middlemen markups. You get genuine premium wood at a fair price.
             </p>
@@ -147,37 +164,8 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* Customer Reviews Section */}
-      <section className="shell">
-        <div className="text-center max-w-lg mx-auto mb-12">
-          <p className="text-xs uppercase tracking-widest text-clay font-semibold">Testimonials</p>
-          <h2 className="mt-2 font-display text-3xl sm:text-4xl text-ink">What our customers say</h2>
-          <p className="mt-4 text-bark text-sm sm:text-base">
-            We take pride in our woodwork and service. Here is what some of our happy buyers have shared.
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-3 gap-6">
-          {reviews.map((review, i) => (
-            <div key={i} className="rounded-2xl border border-line bg-paper p-8 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow duration-300">
-              <div className="space-y-4">
-                <div className="flex items-center gap-1">
-                  {[...Array(review.rating)].map((_, idx) => (
-                    <Star key={idx} size={16} className="fill-brass text-brass" />
-                  ))}
-                </div>
-                <p className="text-sm sm:text-base text-bark italic leading-relaxed">
-                  "{review.comment}"
-                </p>
-              </div>
-              <div className="mt-6 pt-4 border-t border-line/60 flex items-center justify-between">
-                <span className="font-semibold text-ink text-sm sm:text-base">{review.name}</span>
-                <span className="text-xs text-slate font-medium">{review.location}</span>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+      {/* Dynamic Reviews Section */}
+      <ReviewsSection reviews={reviews} />
     </div>
   );
 }

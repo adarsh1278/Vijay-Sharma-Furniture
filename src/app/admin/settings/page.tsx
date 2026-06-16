@@ -1,4 +1,5 @@
-import { CheckCircle2, AlertCircle } from "lucide-react";
+import { getSettings } from "@/lib/actions/settings";
+import { SettingsManager } from "@/components/admin/settings-manager";
 import { publicConfig } from "@/lib/config";
 
 export const dynamic = "force-dynamic";
@@ -7,7 +8,9 @@ function statusOf(value: string | undefined, placeholder: string): boolean {
   return Boolean(value && value !== placeholder);
 }
 
-export default function AdminSettingsPage() {
+export default async function AdminSettingsPage() {
+  const initialSettings = await getSettings();
+
   const checks = [
     {
       label: "MongoDB connection",
@@ -44,45 +47,15 @@ export default function AdminSettingsPage() {
       <div className="mb-8">
         <h1 className="font-display text-3xl text-ink">Settings</h1>
         <p className="mt-1 text-sm text-slate">
-          Shop details and integrations are configured in your .env file and shown here.
+          Shop details, discount announcements, and sale banners can be managed here.
         </p>
       </div>
 
-      <div className="grid lg:grid-cols-2 gap-8">
-        <div className="rounded-xl border border-line bg-paper p-6">
-          <h2 className="font-medium text-ink mb-4">Connections</h2>
-          <div className="space-y-3">
-            {checks.map((check) => (
-              <div key={check.label} className="flex items-start gap-3">
-                {check.ok ? (
-                  <CheckCircle2 size={18} className="text-ok mt-0.5 shrink-0" />
-                ) : (
-                  <AlertCircle size={18} className="text-warn mt-0.5 shrink-0" />
-                )}
-                <div>
-                  <p className="text-sm font-medium text-ink">{check.label}</p>
-                  <p className="text-xs text-slate">{check.ok ? "Configured" : `Set ${check.hint}`}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="rounded-xl border border-line bg-paper p-6">
-          <h2 className="font-medium text-ink mb-4">Shop details</h2>
-          <dl className="divide-y divide-line">
-            {details.map((detail) => (
-              <div key={detail.label} className="flex justify-between py-2.5">
-                <dt className="text-sm text-slate">{detail.label}</dt>
-                <dd className="text-sm font-medium text-ink text-right">{detail.value}</dd>
-              </div>
-            ))}
-          </dl>
-          <p className="mt-4 text-xs text-slate">
-            To change these, edit the NEXT_PUBLIC values in your .env file and restart the app.
-          </p>
-        </div>
-      </div>
+      <SettingsManager
+        initialSettings={initialSettings}
+        checks={checks}
+        details={details}
+      />
     </div>
   );
 }

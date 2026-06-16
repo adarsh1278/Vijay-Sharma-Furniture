@@ -13,11 +13,34 @@ const navItems = [
   { href: "/contact", label: "Visit Us" }
 ];
 
-export function SiteHeader() {
+export function SiteHeader({
+  announcementText,
+  announcementActive,
+  announcementLink
+}: {
+  announcementText?: string;
+  announcementActive?: boolean;
+  announcementLink?: string;
+}) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <header className="border-b border-line bg-sand/90 backdrop-blur-md sticky top-0 z-50 transition-all duration-300">
+    <div className="sticky top-0 z-50 flex flex-col w-full">
+      {announcementActive && announcementText && (
+        announcementLink ? (
+          <Link
+            href={announcementLink}
+            className="bg-bark text-sand text-[11px] sm:text-xs font-semibold py-2.5 text-center uppercase tracking-widest px-4 border-b border-bark/20 shadow-sm hover:bg-ink hover:text-paper transition-all duration-300 block"
+          >
+            {announcementText}
+          </Link>
+        ) : (
+          <div className="bg-bark text-sand text-[11px] sm:text-xs font-semibold py-2.5 text-center uppercase tracking-widest px-4 border-b border-bark/20 shadow-sm">
+            {announcementText}
+          </div>
+        )
+      )}
+      <header className="border-b border-line bg-sand/90 backdrop-blur-md transition-all duration-300 w-full">
       <div className="shell flex items-center justify-between py-4">
         {/* Branding & Logo */}
         <Link href="/" className="flex items-center gap-3 group">
@@ -164,5 +187,6 @@ export function SiteHeader() {
         </div>
       )}
     </header>
+    </div>
   );
 }

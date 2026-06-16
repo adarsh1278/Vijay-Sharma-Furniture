@@ -17,7 +17,10 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: `${publicConfig.shopName} | ${publicConfig.tagline}`,
-  description: `Handcrafted Teak and Indian Sal wood furniture from ${publicConfig.shopName}. ${publicConfig.experienceYears}+ years of trusted craftsmanship.`
+  description: `Handcrafted Teak and Indian Sal wood furniture from ${publicConfig.shopName}. ${publicConfig.experienceYears}+ years of trusted craftsmanship.`,
+  icons: {
+    icon: "/logo.jpg"
+  }
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
