@@ -128,8 +128,27 @@ export function SiteFooter() {
           <div>
             &copy; {new Date().getFullYear()} {publicConfig.shopName}. All rights reserved.
           </div>
-          <div>
-            Crafted with solid wood and care.
+          <div className="flex items-center gap-1.5 flex-wrap">
+            <span>Made with</span>
+            <span className="text-brass animate-pulse">❤️</span>
+            <span>by</span>
+            <a
+              href="https://adarsh1278.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-brass hover:text-paper font-medium transition-colors duration-300 underline decoration-dotted decoration-brass hover:decoration-paper underline-offset-4"
+            >
+              Adarsh
+            </a>
+            <span>&</span>
+            <a
+              href="https://github.com/meaaditiya"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-brass hover:text-paper font-medium transition-colors duration-300 underline decoration-dotted decoration-brass hover:decoration-paper underline-offset-4"
+            >
+              Aditya
+            </a>
           </div>
         </div>
       </div>
